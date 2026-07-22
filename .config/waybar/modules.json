@@ -1,0 +1,338 @@
+{
+    "hyprland/workspaces" : {
+        "disable-scroll": false,
+        "on-click": "activate",
+        "active-only": false,
+        "all-outputs": true,
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "format": "{icon}",
+        "format-icons": {
+            "1":" ",
+            "2":" ",
+            "3":"󰊯 ",
+            "4":" ",
+            "5":"󰖟 ",
+            "6":" ",
+            "7":" ",
+            "8":" ",
+            "9":"󰒓 ",
+            "10":" ",
+            "11":" ",
+    	    "urgent": " "
+        },
+
+        "persistent-workspaces": {
+            "1":" ",
+            "2":" ",
+            "3":" "
+        }
+    },
+
+    "hyprland/workspaces#wsp2": {
+        "disable-scroll": true,
+        "on-click": "activate",
+        "active-only": true,
+        "all-outputs": false,
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "show-special": true,
+        "format": "{icon}",
+
+        "format-icons": {
+            "1":" ",
+            "2":" ",
+            "3":"󰊯 ",
+            "4":" ",
+            "5":"󰖟 ",
+            "6":" ",
+            "7":" ",
+            "8":" ",
+            "9":"󰒓 ",
+            "10":" ",
+            "11":" ",
+    	      "urgent": " "
+        },
+
+        "special-workspaces": {
+            "magicA":"󰣇 ",
+            "magicS":" ",
+            "magicW":"󰽴 ",
+            "magicR":" ",
+            "magicT":" ", 
+            "magicV":" ", 
+
+            "supA":" ",
+            "supS":" ",
+            "supW":" ",
+            "supR":" ",
+            "sup1":" ",
+            "sup2":" 󰵀 ",
+            "sup3":" ",
+            "sup4":"󰊗 ",
+            "sup8":" ",
+    	      "urgent": " "
+        }
+    },
+
+    "clock": {
+        "timezone": "America/Los_Angeles",
+        "format": "󰅐 {:%H:%M:%S}",
+        // "format-alt": "{:%m-%d}",
+        // "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode"          : "year",
+            "mode-mon-col"  : 3,
+            // "weeks-pos"     : "right",
+            "on-scroll"     : 1,
+            "format": {
+                  "months": "<span color='#ffead3'><b>{}</b></span>",
+                  "days": "<span color='#ecc6d9'><b>{}</b></span>",
+                  "weeks": "<span color='#99ffdd'><b>W{}</b></span>",
+                  "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
+                  "today": "<span color='#ff6699'><b><u>{}</u></b></span>"
+              }
+        },
+        "actions":  {
+            "on-click-right": "mode",
+            "on-scroll-up": "tz_up",
+            "on-scroll-down": "tz_down",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+            },
+        "interval": 1
+    },
+    "custom/date": {
+        "format": "󰸗 {}",
+        "interval": 3600,
+        "exec": "date +'%a-%d %j'"
+    },
+
+    "hyprland/window": {
+        "format": "👉 {}",
+        "rewrite": {
+            "(.*) - Brave": " $1",
+            "(.*) - Chromium": " $1",
+            "(.*) - Google Chrome": " $1",
+            "(.*) - LibreWolf": " $1",
+            "(.*) - Brave Search": " $1",
+            "(.*) - Outlook": " $1",
+            "(.*) - FreeTube": " $1",
+            "(.*) - Thunar": " $1",
+            "(.*) - Dolphin": " $1",
+            "(.*) - Telegram": " $1",
+            "(.*) - Discord": " $1",
+            "(.*) - Webcord": " $1",
+            "title<.*youtube.*>": "", 
+            "class<firefox>": "", 
+            "class<firefox> title<.*github.*>": "", 
+            "nvim": "󰨞"
+        },
+        "separate-outputs": true,
+        "max-length": 120
+    },
+
+    "custom/apps": {
+        "format": "",
+        "on-click": "$HOME/.dotfiles/.config/rofi/launchers/type-2/launcher.sh",
+        "on-click-right": "wofi -show",
+        "tooltip": false
+    },
+
+    "hyprland/submap": {
+        "format": "✌️ {}",
+        "max-length": 5,
+        "tooltip": true
+    },
+    "custom/set": {
+        "format": "",
+        "on-click": "kitty --class floating", 
+        "tooltip": false
+    },
+    "custom/bro": {
+        "format": "",
+        "on-click": "brave",
+        "on-click-right": "~/.dotfiles/bin/launch/librewolf.sh",
+        "tooltip": false
+    },    
+    "custom/file": {
+        "format": "",
+        "on-click": "thunar",
+        "on-click-right": "dolphin",
+        "tooltip": false
+    },
+
+    "custom/randwall": {
+        "format": "󰏘",
+        "on-click": "~/.dotfiles/bin/init_swww.sh",
+        "on-click-right": "waypaper",
+        "tooltip": false
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 18,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "ignore-list": [
+            "kitty",
+            "waypaper",
+            "FreeTube",
+            "GLava",
+            "discord"
+        ],
+        "app_ids-mapping": {
+            "firefoxdeveloperedition": "firefox-developer-edition"
+        },
+        "rewrite": {
+            "Firefox Web Browser": "Firefox"
+        }
+    },
+
+    "custom/media": {
+        "format": "{}",
+        "escape": true,
+        "return-type": "json",
+        "smooth-scrolling-threshold": 1,
+        "max-length": 45,
+        "on-click": "playerctl play-pause",
+        "on-double-click": "playerctl next",
+        "on-click-right": "playerctl previous",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_SINK@ 5%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_SINK@ 5%-",
+        "exec": "$HOME/.dotfiles/.config/waybar/resource/mediaplayer.py 2> /dev/null"
+    },
+    "pulseaudio": {
+        "scroll-step": 1, 
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "{volume}%  {icon}  {format_source}",
+        "format-bluetooth-muted": " {icon}  {format_source}",
+        "format-muted": "  {format_source}",
+        "format-source": "{volume}%  ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "default": ["", " ", " "]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "qpwgraph"
+    },
+    "bluetooth": {
+        "format-disabled": "",
+        "format-off": "",
+        "interval": 30,
+        "on-click": "blueman-manager"
+    },
+
+    "cpu": {
+        "format": " {usage}% ",
+        "on-click": "kitty btop"
+    },
+    "memory": {
+        "format": " {}% ",
+        "on-click": "kitty btop"
+    },
+    "temperature": {
+        "thermal-zone": 2,
+        "hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"],
+        "critical-threshold": 80,
+        "format-critical": "{temperatureC}°C ",
+        "format": "{temperatureC}°C "
+    },
+
+	 "custom/ticktick": {
+		"format": "{}",
+		 "return-type": "json",
+		 "interval": 1,
+		 "exec": "~/.dotfiles/.config/waybar/resource/ticktick_waybar.sh",
+		 "on-click": "~/.dotfiles/.config/waybar/resource/ticktick_waybar.sh focus",
+		 "on-click-right": "~/.dotfiles/.config/waybar/resource/ticktick_waybar.sh focus",
+		 "exec-if": "pgrep -f ticktick || pgrep -f chrome"
+	 },
+    "custom/pacman": {
+        "format": "{}  ",
+        "interval": 84000,
+        "exec": "checkupdates | wc -l",
+        "exec-if": "exit 0",
+        "on-double-click": "kitty sudo pacman -Syu; pkill -SIGRTMIN+8 waybar",
+        "signal": 8
+    },
+
+    "custom/dunst": {
+        "exec": "~/.local/bin/launch/dunst1.sh",
+        "on-click": "dunstctl set-paused toggle",
+        "restart-interval": 1
+    },
+    "tray": {
+        "icon-size": 12,
+        "spacing": 2
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "tooltip": true,
+        "format-icons":{
+            "activated": "",
+            "deactivated": ""
+		  },
+		  "on-click-right": "hyprlock"
+    },
+
+    "group/one": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-memory",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/set",
+            "custom/bro",
+            "custom/file",
+			   "custom/randwall"
+         ]
+    },
+
+    "group/media": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-memory",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "pulseaudio",
+            "custom/media",
+            "bluetooth"
+        ]
+    },
+    "group/hw": {
+        "orientation": "horizontal",
+        "spacing": 2,
+        "modules": [
+            "cpu",
+            "memory",
+            "temperature"
+         ]
+    },
+
+    "group/extra": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "not-memory",
+            "transition-left-to-right": false
+        },
+        "modules": [
+			   "idle_inhibitor",
+            "custom/pacman",
+			   "wlr/taskbar",
+			   "tray",
+			   "custom/dunst"
+        ]
+    }
+}

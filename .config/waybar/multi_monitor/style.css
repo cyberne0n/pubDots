@@ -1,0 +1,107 @@
+@define-color green #00ff00; @define-color yellow #ffff00;
+@define-color lime rgba(20, 155, 0, 1); @define-color wk #200040; 
+@define-color wkNull rgba(20, 150, 50, 1); @define-color wkPer rgba(40, 0, 60, 0.9); 
+@define-color wk_bord #9420AA; @define-color li_purple #400090; 
+@define-color wk_spec_back rgba(40, 0, 80, 0.5); @define-color wk_spec_back1 rgba(130, 0, 150, 1); 
+@define-color wk3_spec_back rgba(50, 0, 90, 0.7); @define-color wk3_spec_back1 rgba(80, 0, 120, 0.9); @define-color wk3_spec_back2 rgba(100, 0, 130, 1); 
+@define-color wkact1 #8000A9; @define-color bo #cA00cd; @define-color wk_bo #80ec00;
+@define-color wkactg rgba (50, 0, 180, 1); @define-color wkactg1 rgba (60, 0, 200, 1); @define-color wkactg2 rgba (70, 0, 220, 1); @define-color wkactg3 rgba (80, 0, 240, 1);
+/* @define-color wkactg1 rgba (130, 0, 190, 1);  @define-color wkactg2 rgba (100, 0, 250, 1); @define-color wkactg3 rgba (90, 0, 255, 1); */
+@define-color wkhidden rgba (30, 0, 80, 0.7); @define-color wkhidden1 rgba (230, 250, 0, 1);
+
+* {    
+    font-family: "Iosevka NFP Medium Obl", FontAwesome, Iosevka;
+    font-weight: 700; font-size: 11px; border-radius: 15px; 
+    color: @yellow; margin: 0px 0px; padding: 0.3px 2px;
+    transition: all 0.03s ease-in-out; 
+} 
+
+window.DP-6 * { font-size: 10px; }
+window.DP-5 * { font-size: 12px; }
+window#waybar { background-color: rgba(0,80,00,0.25); border-radius: 0px; } 
+window#waybar.empty {   background-color: rgba(0,0,20,0.10);  }
+window#waybar.kitty {   background-color: rgba(30,0,50,0.40);  }
+
+#workspaces button.persistent {  
+    background-color: @wkPer; padding: 0px 25px;  
+}
+#workspaces, #workspaces.wsp2 {  
+    background: @wk; color: @yellow; padding: 1px 2px;  
+} 
+#workspaces button, #workspaces.wsp2 button {   
+    background-color: @li_purple; color: @green; padding: 0px 25px;  
+}
+#workspaces button.hidden { background-color: @wkhidden; color: @wkhidden1; }
+#workspaces button.persistent:hover { background-color: @wkhidden; color: @wkhidden1; }
+#workspaces button.active, #workspaces.wsp2 button.active, 
+#workspaces.wsp3 button.active {
+    background-color: @wkact1; 
+    color: @green; border: 0.8px ridge @wk_bo; 
+    /*background-image: radial-gradient(@wkactg 15%, @wkactg1 25%, @wkactg2 35%, @wkactg3 30%);*/
+    background-image: linear-gradient(to right, @wkactg 15%, @wkactg1 25%, @wkactg2 35%, @wkactg3 30%);
+    padding: 0px 30px 0px 35px; 
+    animation-name: wkactive; animation-duration: 0.08s; 
+    animation-iteration-count: 1; animation-fill-mode: forwards;
+    animation-timing-function: ease-in;
+} 
+@keyframes wkactive {
+    to {padding: 0px 24px 0px 26px; }
+}
+
+#workspaces.wsp2 button.special { 
+    background: @wk_spec_back; 
+    padding: 0px 16px 0px 20px; 
+    animation-name: wkspecial; animation-duration: 0.1s; animation-iteration-count: 1;
+    animation-fill-mode: forwards; animation-timing-function: ease-in;
+    background-image: linear-gradient(to right, @wk_spec_back, @wk_spec_back1);
+} 
+@keyframes wkspecial { to {padding: 0px 14px 0px 10px; } }
+
+#workspaces.wsp3 button.special { 
+    background: @wk_spec_back; 
+    padding: 0px 20px 0px 25px; 
+    animation-name: wkspecial; animation-duration: 0.1s; animation-iteration-count: 1;
+    animation-fill-mode: forwards; animation-timing-function: ease-in;
+    background-image: linear-gradient(to right, @wk3_spec_back, @wk3_spec_back1, @wk3_spec_back2);
+}
+@keyframes wkspecial1 { to {padding: 0px 14px 0px 10px; } }
+
+#workspaces button.empty { background-color: @wkNull; }
+#workspaces button:hover, #workspaces.wsp2 button:hover, 
+#workspaces.wsp3 button:hover {
+    background: inherit; box-shadow: inset 0 -2px @li_purple; 
+} 
+#workspaces button.urgent, #workspaces.wsp2 button.urgent, 
+#workspaces.wsp3 button.urgent {     background-color: #eb4d4b;     }
+
+#custom-bro, #submap, #custom-file, tooltip, tooltip label, 
+#pulseaudio, #bluetooth, #custom-vpn,
+#mpd.playing, #clock, #custom-randwall, #custom-set, #custom-pipewire {
+    background-color: @wk; color: @green; 
+    border-top: 2px solid @bo;
+    margin: 0px 1px; padding: 0px 14px;
+} 
+
+#window, #custom-apps, #cava,
+#mpd.paused, #custom-date, #temperature, #cpu, #memory {
+    background-color: @li_purple; color: @green; 
+    border-top: 2px solid @lime; 
+    padding: 0px 8px;
+} 
+
+#mpd.disconnected, #taskbar, #tray {
+    border-top: 1px solid @green;
+    padding: 0px 0px;
+}
+
+#mpd.stopped, #idle_inhibitor.activated, #pulseaudio.muted, #bluetooth.off {
+    color: #dc2f2f; border-top: 2px solid #ed4839; 
+} 
+
+.modules-left > widget:first-child > #workspaces {  margin-left: 0;    }
+.modules-right > widget:last-child > #workspaces {  margin-right: 0;    }
+
+#taskbar > .passive { -gtk-icon-effect: dim; }
+#taskbar > .needs-attention { -gtk-icon-effect: highlight; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }

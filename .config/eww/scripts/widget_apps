@@ -1,0 +1,33 @@
+#!/bin/bash
+
+if [[ "$1" == "--tr" ]]; then
+	kitty --working-directory ~ &
+
+elif [[ "$1" == "--ff" ]]; then
+	brave &
+
+elif [[ "$1" == "--fm" ]]; then
+	thunar ~ &
+
+elif [[ "$1" == "--ge" ]]; then
+	floorp &
+
+elif [[ "$1" == "--dc" ]]; then
+	freetube &
+
+elif [[ "$1" == "--tg" ]]; then
+	youtube-music &
+
+elif [[ "$1" == "--rd" ]]; then
+	brave --new-tab "https://reddit.com"
+
+elif [[ "$1" == "--ml" ]]; then
+    chromium --new-tab "https://mail.google.com"
+
+elif [[ "$1" == "--pow" ]]; then
+    rofi-power-menu
+
+elif [[ "$1" == "--nm" ]]; then
+	networkmanager_dmenu
+
+fi

@@ -1,0 +1,16 @@
+{
+    "custom/gmail": {
+        "format": "",
+        "on-click": "google-chrome-stable --app=https://mail.google.com",
+        "tooltip": false
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "tooltip": true,
+        "format-icons":{
+            "activated": "",
+            "deactivated": ""
+    },
+    "on-click-right": "hyprlock"
+    }
+}

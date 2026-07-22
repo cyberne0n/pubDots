@@ -1,0 +1,95 @@
+[{
+    "layer": "top",
+    "name": "bar4",
+    "output": "DP-5",
+    "height": "34",
+    "margin": 0,    
+    "spacing": 10,
+    "include": ["~/.config/waybar/modules.json"],
+
+    "modules-left": [
+        "custom/apps",
+        "group/one",
+        "custom/test",
+        "custom/randwall",
+        "hyprland/submap",
+        "hyprland/window",
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces#wsp3",
+        "clock",
+        "custom/date",
+        "hyprland/workspaces#wsp2"
+    ],
+
+    "modules-right": [
+        "cava",
+        "mpd",
+        "custom/pipewire",
+        "group/hw",
+        "group/con",
+        "tray",
+        "wlr/taskbar",
+        "custom/dunst",
+        "idle_inhibitor"
+    ]
+
+},{
+    "layer": "top",
+    "output": "HDMI-A-2",
+    "name": "bar2",
+    "height": "28",
+    "margin": 0,
+    "spacing": 4,
+    "include": ["~/.config/waybar/modules.json"],
+
+    "modules-left": [
+        "custom/apps",
+        "custom/set",
+        "hyprland/window",
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces#wsp2",
+        "clock",
+        "custom/date"
+    ],
+
+    "modules-right": [
+        "group/hw",
+        "group/status",
+        "tray"
+    ]
+},
+{
+    "layer": "top",
+    "output": "DP-6",
+    "name": "bar2",
+    "height": "28",
+    "margin": 0,
+    "spacing": 4,
+    "include": ["~/.config/waybar/modules.json"],
+
+    "modules-left": [
+        "custom/apps",
+        "custom/set",
+        "hyprland/window",
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces#wsp2",
+        "clock",
+        "custom/date"
+    ],
+
+    "modules-right": [
+        "group/hw",
+        "group/status",
+        "tray"
+    ]
+}
+]

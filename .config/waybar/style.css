@@ -1,0 +1,88 @@
+@define-color green rgb(0, 255, 0); @define-color yellow rgb(255, 255, 0);
+@define-color lime rgb(20, 155, 0); @define-color li_purple rgb(55, 0, 130); 
+@define-color wk rgb(20, 0, 50); @define-color wkPer rgba(30, 0, 50, 0.9); 
+@define-color bo rgb(202, 0, 205); @define-color wk_bo rgb(128, 236, 0);
+@define-color wk_spec_back rgba(25, 0, 65, 0.5); 
+@define-color wk2_spec_back rgba(30, 0, 70, 0.7); @define-color wk2_spec_back1 rgba(60, 0, 100, 0.9); @define-color wk2_spec_back2 rgba(80, 0, 110, 1); 
+@define-color wkactg rgb(60, 20, 180); @define-color wkactg1 rgb(40, 60, 200);  @define-color wkactg2 rgb(50, 80, 230); @define-color wkactg3 rgb(60, 90, 255);
+@define-color wkhidden rgba (20, 0, 65, 0.7); @define-color wkhidden1 rgb (230, 250, 0);
+
+* {    
+    font-family: "Iosevka NFP Medium Obl", FontAwesome, Iosevka;
+    font-weight: 700; font-size: 11px; border-radius: 15px; 
+    color: @yellow; margin: 0px 0px; padding: 0.3px 3px;
+    transition: all 0.03s ease-in-out; 
+} 
+window.DP-2 * { font-size: 10px; padding: 0px 2px; }
+window#waybar { background-color: rgba(0, 90, 0, 0.00); border-radius: 0px; } 
+window#waybar.active {   background-color: rgba(0, 0, 20, 0.00);  }
+window#waybar.empty {   background-color: rgba(0, 0, 20, 0.00);  }
+window#waybar.kitty {   background-color: rgba(50, 0, 100, 0.00);  }
+/*
+window#waybar.unfocused { background-color: rgba(0, 0, 250, 0.9); }
+window#waybar.focused { background-color: rgba(0, 255, 0, 0.9); }
+window#waybar.kitty.focused { background-color: rgba(255, 0, 0, 0.5); }*/
+
+#workspaces button.persistent {  background-color: @wkPer; padding: 0px 30px;  }
+#workspaces button {   background-color: @li_purple; color: @green; padding: 0px 18px;  }
+#workspaces button.hidden, #workspaces button.persistent:hover { background-color: @wkhidden; color: @wkhidden1; }
+#workspaces, #workspaces.wsp2 {  background: @wk; color: @yellow;} 
+#workspaces button.active {
+    color: @green; 
+    background-image: linear-gradient(to right, @wkactg, @wkactg1, @wkactg2, @wkactg3);
+    padding: 0px 24px 0px 28px; 
+    animation-name: wkactive; animation-duration: 0.08s; 
+    animation-iteration-count: 1; animation-fill-mode: forwards;
+    animation-timing-function: ease-in;
+} 
+@keyframes wkactive { to {padding: 0px 32px 0px 34px; } }
+
+#workspaces.wsp2 button.active {
+    color: @green; 
+    background-image: linear-gradient(to right, @wkactg, @wkactg1, @wkactg2, @wkactg3);
+    /*backdrop-filter: blur(21px);*/
+    padding: 0px 24px 0px 28px; 
+    animation-name: wkactive; animation-duration: 0.08s; 
+    animation-iteration-count: 1; animation-fill-mode: forwards;
+    animation-timing-function: ease-in-out;
+} 
+
+#workspaces.wsp2 button.special { 
+    background: @wk2_spec_back2;
+    padding: 0px 5px 0px 5px; 
+    animation-name: wkspecial; animation-duration: 0.7s; animation-iteration-count: 1;
+    animation-fill-mode: forwards; animation-timing-function: ease-in;
+    background-image: linear-gradient(to right, @wk2_spec_back, @wk2_spec_back1, @wk2_spec_back2);
+} 
+@keyframes wkspecial { to {padding: 0px 15px 0px 15px; background: @wk_spec_back;  } }
+
+#workspaces button.empty { background-color: @lime; }
+#workspaces button:hover, #workspaces.wsp2 button:hover { background: inherit; box-shadow: inset 0 -2px @li_purple; } 
+#workspaces button.urgent, #workspaces.wsp2 button.urgent {     background-color: #eb4d4b;     }
+
+#custom-bro, #submap, #custom-file, tooltip, tooltip label, 
+#custom-randwall, #custom-set, #clock, #custom-media, 
+#pulseaudio, #bluetooth, #cpu, #memory, #temperature {
+    background-color: @wk; color: @green; 
+    border-top: 1.5px solid @bo;
+    margin: 0px 1px; padding: 0px 14px;
+} 
+
+#custom-apps, #window, #custom-date, #custom-pacman, 
+#custom-dunst, #idle_inhibitor { 
+    background-color: @li_purple; color: @green; 
+    border-top: 2px solid @lime; 
+    padding: 0px 10px;
+} 
+
+#idle_inhibitor.activated, #pulseaudio.muted, #bluetooth.off {
+    color: #dc2f2f; border-top: 2px solid #ed4839; 
+} 
+#taskbar, #tray { border-top: 1px solid @green; padding: 0px 0px; }
+
+.modules-left > widget:first-child > #workspaces {  margin-left: 0;    }
+.modules-right > widget:last-child > #workspaces {  margin-right: 0;    }
+#taskbar > .passive { -gtk-icon-effect: dim; }
+#taskbar > .needs-attention { -gtk-icon-effect: highlight; }
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }

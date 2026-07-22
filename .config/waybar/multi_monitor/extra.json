@@ -1,0 +1,56 @@
+{
+    "hyprland/workspaces#wsp4" : {
+        "disable-scroll": false,
+        "on-click": "activate",
+        "active-only": false,
+        "all-outputs": true,
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "show-special": true,
+        "format": "{icon}",
+
+        "format-icons": {
+            "1":" ",
+            "2":" ",
+            "3":" ",
+            "4":" ",
+            "5":" ",
+            "6":" ",
+            "7":" ",
+            "8":" ",
+            "9":"󰒓 ",
+            "10":" ",
+    	    "urgent": " "
+        },
+
+        "special-workspaces": {
+            "magicA":" ",
+            "magicS":" ",
+            "magicW":"󰽴 ",
+            "magicR":" ",
+            "magicT":" ", 
+            "magicU":" ", 
+
+            "supA":" ",
+            "supS":" ",
+            "supW":" ",
+            "supR":" ",
+            "sup1":" ",
+            "sup2":" 󰵀 ",
+            "sup3":" ",
+            "sup4":" ",
+            "sup5":" ",
+            "sup6":" ",
+            "sup7":" ",
+            "sup8":" ",
+            "sup0":" ",
+    	    "urgent": " "
+        },
+
+        "persistent-workspaces": {
+            "1":" ",
+            "3":" "
+        }
+    },
+}
+

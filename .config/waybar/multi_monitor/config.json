@@ -1,0 +1,38 @@
+[{
+    "layer": "top",
+    "output": "DP-3",
+    "height": "30",
+    "margin": 0,    
+    "spacing": 10,
+    "include": ["~/.config/waybar/modules.json"],
+
+    "modules-left": [
+        "custom/apps",
+        "group/one",
+        "custom/test",
+        "custom/randwall",
+        "hyprland/submap",
+        "hyprland/window",
+        "hyprland/workspaces"
+    ],
+
+    "modules-center": [
+        "hyprland/workspaces#wsp3",
+        "clock",
+        "custom/date",
+        "hyprland/workspaces#wsp2"
+    ],
+
+    "modules-right": [
+        "cava",
+        "mpd",
+        "custom/pipewire",
+        "group/hw",
+        "group/con",
+        "group/status",
+        "tray",
+        "wlr/taskbar",
+        "custom/dunst",
+        "idle_inhibitor"
+    ]
+}]

@@ -1,0 +1,394 @@
+{
+    "hyprland/workspaces" : {
+        "disable-scroll": false,
+        "on-click": "activate",
+        "active-only": false,
+        "all-outputs": true,
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "format": "{icon}",
+        "format-icons": {
+            "1":" ",
+            "2":"󰊯 ",
+            "3":" ",
+            "4":"󰖟 ",
+            "5":" ",
+            "6":" ",
+            "7":" ",
+            "8":" 󱧻 ",
+            "9":"󰒓 ",
+            "10":" ",
+    	    "urgent": " "
+        },
+
+        "persistent-workspaces": {
+            "1":" ",
+            "2":" ",
+            "3":" "
+        }
+
+    },
+
+    "hyprland/workspaces#wsp2": {
+        "disable-scroll": true,
+        "on-click": "activate",
+        "active-only": true,
+        "all-outputs": false,
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "show-special": true,
+        "format": "{icon}",
+
+        "format-icons": {
+            "1":" ",
+            "2":"󰊯 ",
+            "3":" ",
+            "4":"󰖟 ",
+            "5":" ",
+            "6":" ",
+            "7":" ",
+            "8":" 󱧻 ",
+            "9":"󰒓 ",
+            "10":" ",
+    	    "urgent": " "
+        },
+
+        "special-workspaces": {
+            "magicA":" ",
+            "magicS":" ",
+            "magicW":"󰽴 ",
+            "magicR":" ",
+            "magicT":" ", 
+            "magicU":" ", 
+
+            "supA":"󰣇 ",
+            "supS":" ",
+            "supW":" ",
+            "supR":" ",
+            "sup1":" ",
+            "sup2":" 󰵀 ",
+            "sup3":" ",
+            "sup4":" ",
+            "sup5":" ",
+            "sup6":" ",
+            "sup7":" ",
+            "sup8":" ",
+            "sup0":" ",
+    	    "urgent": " "
+        }
+    },
+
+    "hyprland/workspaces#wsp3": {
+        "disable-scroll": true,
+        "on-click": "activate",
+        "active-only": true,
+        "all-outputs": false,
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1",
+        "show-special": true,
+        "format": "{icon}",
+
+        "format-icons": {
+            "1":" ",
+            "2":"󰊯 ",
+            "3":" ",
+            "4":" ",
+            "5":" ",
+            "6":" ",
+            "7":" ",
+            "8":" 󱧻 ",
+            "9":" ",
+            "10":""
+        },
+
+        "special-workspaces": {
+            "magicA":" ",
+            "magicS":" ",
+            "magicW":"󰽴 ",
+            "magicR":" ",
+            "magicT":" ", 
+            "magicU":" ", 
+
+            "supA":"󰣇 ",
+            "supS":" ",
+            "supW":" ",
+            "supR":" ",
+            "sup1":" ",
+            "sup2":" 󰵀 ",
+            "sup3":" ",
+            "sup4":" ",
+            "sup5":" ",
+            "sup6":" ",
+            "sup7":" ",
+            "sup8":" ",
+            "sup0":" ",
+    	    "urgent": " "
+        }
+    },
+
+    "clock": {
+        "timezone": "America/Chicago",
+        "format": "󰅐 {:%H:%M:%S}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%m-%d}",
+        "interval": 1
+    },
+    "custom/date": {
+        "format": "󰸗 {}",
+        "interval": 3600,
+        "exec": "$HOME/.local/bin/waybar/wb-date.sh"
+    },
+
+    "hyprland/window": {
+        "format": "👉 {}",
+        "rewrite": {
+            "(.*) - Brave": " $1",
+            "(.*) - Chromium": " $1",
+            "(.*) - Google Chrome": " $1",
+            "(.*) - LibreWolf": " $1",
+            "(.*) - Brave Search": " $1",
+            "(.*) - Outlook": " $1",
+            "(.*) - FreeTube": " $1",
+            "(.*) - Thunar": " $1",
+            "(.*) - Dolphin": " $1",
+            "(.*) - Telegram": " $1",
+            "(.*) - Discord": " $1",
+            "(.*) - Webcord": " $1",
+            
+            "title<.*youtube.*>": "", 
+            "class<firefox>": "", 
+            "class<firefox> title<.*github.*>": "", 
+            "nvim": "󰨞"
+        },
+        "separate-outputs": true,
+        "max-length": 120
+    },
+
+    "hyprland/submap": {
+        "format": "✌️ {}",
+        "max-length": 5,
+        "tooltip": false
+    },
+    "custom/set": {
+        "format": "",
+        "on-click": "kitty --class floating", 
+        "tooltip": false
+    },
+    "mpd": {
+        "format": "{stateIcon} {consumeIcon}{randomIcon}{repeatIcon}{singleIcon}{artist} - {album} - {title} ({elapsedTime:%M:%S}/{totalTime:%M:%S}) ",
+        "format-disconnected": "Disconnected ",
+        "format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+        "interval": 10,
+        "consume-icons": {
+            "on": " " // Icon shows only when "consume" is on
+        },
+        "random-icons": {
+            "off": "<span color=\"#f53c3c\"></span> ", // Icon grayed out when "random" is off
+            "on": " "
+        },
+        "repeat-icons": {
+            "on": " "
+        },
+        "single-icons": {
+            "on": "1 "
+        },
+        "state-icons": {
+            "paused": "",
+            "playing": ""
+        },
+        "tooltip-format": "MPD (connected)",
+        "tooltip-format-disconnected": "MPD (disconnected)"
+    },
+
+    "cava": {
+       "cava_config": "$XDG_CONFIG_HOME/cava/cava.conf",
+        "framerate": 60,
+        "autosens": 1,
+        "sensitivity": 100,
+        "bars": 14,
+        "lower_cutoff_freq": 50,
+        "higher_cutoff_freq": 10000,
+        "method": "pipewire",
+        "source": "auto",
+        "stereo": true,
+        "reverse": false,
+        "bar_delimiter": 0,
+        "monstercat": false,
+        "waves": false,
+        "noise_reduction": 0.77,
+        "input_delay": 2,
+        "format-icons" : ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█" ],
+        "actions": {
+                   "on-click-right": "mode"
+        }
+    },
+    "custom/file": {
+        "format": "",
+        "on-click": "~/scr/waybar/files.sh",
+        "tooltip": true
+    },
+
+    "custom/bro": {
+        "format": "",
+        "on-click": "~/scr/waybar/brave.sh",
+        "tooltip": false
+    },    
+    "custom/gpt": {
+        "format": "",
+        "on-click": "google-chrome-stable --app=https://chat.openai.com",
+        "tooltip": false
+    },
+
+    "custom/randwall": {
+        "format": "󰏘",
+        "on-click": "~/scr/hypr/init_swww.sh",
+        "on-click-right": "~/scr/hypr/init_swww.sh",
+        "tooltip": true
+    },
+
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 18,
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "ignore-list": [
+            "kitty",
+            "waypaper",
+            "FreeTube",
+            "GLava",
+            "discord"
+        ],
+        "app_ids-mapping": {
+            "firefoxdeveloperedition": "firefox-developer-edition"
+        },
+        "rewrite": {
+            "Firefox Web Browser": "Firefox"
+        }
+    },
+
+    "custom/pipewire": {
+        "tooltip": false,
+        "max-length": 8,
+        "exec": "$HOME/scr/waybar/pipewire.sh",
+        "on-click": "pavucontrol",
+        "on-click-right": "qpwgraph"
+    },
+
+    "custom/dunst": {
+        "exec": "~/scr/waybar/dunst1.sh",
+        "on-click": "dunstctl set-paused toggle",
+        "restart-interval": 1
+    },
+    "custom/apps": {
+        "format": "",
+        "on-click": "~/.config/rofi/launchers/type-2/launcher.sh",
+        "on-click-right": "wofi -show",
+        "tooltip": false
+    },
+
+    "custom/vpn": {
+	"exec": "~/scr/waybar/vpn.sh",
+	"interval": 60,
+        "format": "{}",
+	"tooltip": true,
+    	"on-click": "nordvpn status"
+    },
+
+    "pulseaudio": {
+        "scroll-step": 1, 
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "{volume}%  {icon}  {format_source}",
+        "format-bluetooth-muted": " {icon}  {format_source}",
+        "format-muted": "  {format_source}",
+        "format-source": "{volume}%  ",
+        "format-source-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "default": ["", " ", " "]
+        },
+        "on-click": "pavucontrol"
+    },
+    "bluetooth": {
+        "format-disabled": "",
+        "format-off": "",
+        "interval": 30,
+        "on-click": "blueman-manager"
+    },
+    "tray": {
+        "icon-size": 12,
+        "spacing": 3
+    },
+
+    "cpu": {
+        "format": " {usage}% ",
+        "on-click": "kitty btop"
+    },
+    "memory": {
+        "format": " {}% ",
+        "on-click": "kitty btop"
+    },
+
+    "temperature": {
+        "thermal-zone": 2,
+        "hwmon-path": ["/sys/class/hwmon/hwmon2/temp1_input", "/sys/class/thermal/thermal_zone0/temp"],
+        "critical-threshold": 80,
+        "format-critical": "{temperatureC}°C ",
+        "format": "{temperatureC}°C "
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "tooltip": true,
+        "format-icons":{
+            "activated": "",
+            "deactivated": ""
+    },
+    "on-click-right": "hyprlock"
+    },
+
+    "group/con": {
+        "orientation": "horizontal",
+        "modules": [
+            "pulseaudio",
+	    "custom/vpn",
+            "bluetooth"
+        ]
+    },
+
+    "group/one": {
+        "orientation": "horizontal",
+        "spacing": 3,
+        "modules": [
+            "custom/set",
+            "custom/bro",
+            "custom/file",
+            "custom/gpt"
+         ]
+    },
+
+    "group/hw": {
+        "orientation": "horizontal",
+        "spacing": 4,
+        "modules": [
+            "cpu",
+            "memory",
+            "temperature"
+         ]
+    },
+
+    "group/status": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 500
+        },
+        "modules": [
+            "pulseaudio",
+            "bluetooth",
+	    "custom/vpn"
+         ]
+    }
+}
