@@ -1,0 +1,1 @@
+/home/rise/.dotfiles/.xinitrc
